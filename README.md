@@ -48,7 +48,7 @@ Shipping the data makes the app fast, usable offline and independent of a public
 
 ### "Not known" over a guess
 
-Sending someone to a closed pharmacy is the worst thing this app can do. Missing or unreadable hours show as "Hours not known". On public holidays, Christmas Eve and Midsummer Eve, the app won't say "open" or "closed" unless that pharmacy's data covers the day. Hours always use Helsinki time, even if the device doesn't.
+Sending someone to a closed pharmacy is the worst thing this app can do. Missing or unreadable hours show as "Hours not known". On public holidays, Christmas Eve and Midsummer Eve, the app won't say "open" or "closed" unless that pharmacy's data covers the day. A public holiday is covered by 24/7, by holiday hours that apply on that date, or by the date itself; the two eves only by 24/7 or the date itself. A month or a range of dates isn't enough. If the hours end in a comment that could limit any of them, such as "on odd weeks", they are never shown as known. Hours always use Helsinki time, even if the device doesn't.
 
 ## Privacy
 
@@ -79,6 +79,7 @@ The checks mattered more than the code generation. Some things they caught:
 
 - The opening hours library reports ordinary weekday hours as "open" on New Year's Day. Hence the holiday rule above.
 - The first version of that rule then marked a 24/7 pharmacy as unknown on holidays.
+- A later version only looked for "PH", "Jun" or "Dec" somewhere in the hours, so it said "open" on Midsummer Eve because of summer hours, and on holidays in weeks the holiday hours didn't apply to. It also ignored comments that limit all the hours. Found while building the iOS app.
 - The "Try again" button in address search removed itself before the click registered.
 
 `CLAUDE.md` holds the rules the agent has to follow in this repo.
