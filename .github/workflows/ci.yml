@@ -15,6 +15,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - run: npx vitest run src/lib/hours.test.ts
+        env: { TZ: America/Los_Angeles }
+      - run: npx vitest run src/lib/hours.test.ts
+        env: { TZ: Asia/Tokyo }
   e2e:
     runs-on: ubuntu-latest
     steps:
