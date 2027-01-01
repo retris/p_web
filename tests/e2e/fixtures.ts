@@ -1,4 +1,4 @@
-import { test as base, type Page } from '@playwright/test'
+import { expect, test as base, type Page } from '@playwright/test'
 
 export const KAMPPI = { latitude: 60.1688, longitude: 24.9316 }
 /** Monday 4 January 2027, 12:00 in Helsinki: an ordinary working day. */
@@ -17,7 +17,10 @@ export const test = base.extend({
     await page.route('https://tiles.openfreemap.org/**', (route) => route.fulfill({ json: EMPTY_STYLE }))
     await page.route('**/api/geocode', (route) => route.fulfill({ json: { matches: geocodeMatches } }))
     await page.clock.setFixedTime(MONDAY_NOON)
+    const crashes: string[] = []
+    page.on('pageerror', (error) => crashes.push(error.message))
     await provide(page)
+    expect(crashes).toEqual([])
   },
 })
 
@@ -28,4 +31,4 @@ export const failLocation = (page: Page, code: 1 | 2 | 3) =>
   }, code)
 
 export const locate = (page: Page) => page.getByRole('button', { name: 'Use my location' }).click()
-export { expect } from '@playwright/test'
+export { expect }

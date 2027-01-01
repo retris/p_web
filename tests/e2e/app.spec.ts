@@ -22,6 +22,17 @@ test('links the map and the list', async ({ page }) => {
   await expect(page.getByRole('heading', { name: name.replace(/^\d+\. /, '') })).toBeVisible()
 })
 
+test('can search again from a new place', async ({ page }) => {
+  await page.goto('/')
+  await locate(page)
+  await expect(page.getByRole('article').first()).toContainText('Helsinki')
+  await page.getByRole('combobox').fill('Hämeenkatu')
+  await page.getByRole('option').first().click()
+  await expect(page.getByRole('article').first()).toContainText('Tampere')
+  await locate(page)
+  await expect(page.getByRole('article').first()).toContainText('Helsinki')
+})
+
 test('loads nothing from the map provider until the map is shown', async ({ page }) => {
   test.skip(!isMobile(page), 'The map is always shown on wide screens')
   const tiles: string[] = []

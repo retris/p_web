@@ -27,7 +27,10 @@ export function Results({ origin, source }: Props) {
 
   // On a phone the results start low on the screen; bring them up for each new search.
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.scrollIntoView({ block: wide ? 'nearest' : 'start' }), [origin, wide])
+  useEffect(() => {
+    // Braces matter: newer browsers return a Promise here, which React would call as a cleanup.
+    void heading.current?.scrollIntoView({ block: wide ? 'nearest' : 'start' })
+  }, [origin, wide])
 
   const results = useMemo(
     () => findNearest(origin, source.data.pharmacies, source.getHours, { now, openOnly }),
