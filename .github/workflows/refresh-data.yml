@@ -1,0 +1,34 @@
+name: Refresh pharmacy data
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run data
+      # Pull requests opened with the built-in token don't start CI, so check here.
+      - run: npm run typecheck && npm test && npm run build
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Ignore refreshes where only the timestamp on the first line changed.
+          if [ -z "$(git diff --unified=0 public/data/pharmacies.json | grep -E '^[+-]\{"id"')" ]; then
+            echo "No pharmacy changes."; exit 0
+          fi
+          branch="data/$(date +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Refresh pharmacy data"
+          git push origin "$branch"
+          gh pr create --title "Refresh pharmacy data" --body "Weekly OpenStreetMap snapshot. Review the changed lines before merging."
