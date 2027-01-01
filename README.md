@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Everything except address search works without setup. For that, get a free [Digitransit key](https://digitransit.fi/en/developers/api-registration/), put `DIGITRANSIT_KEY=...` in `.dev.vars`, and run `npm run build && npx wrangler dev` in a second terminal.
+Everything except address search works without setup. For that, get a free [Digitransit key](https://digitransit.fi/en/developers/api-registration/), put `DIGITRANSIT_KEY=...` in a file called `.dev.vars` and restart `npm run dev`.
 
 | Command | What it does |
 |---|---|

@@ -42,6 +42,18 @@ it('returns only labels and coordinates', async () => {
   expect(url.searchParams.get('lang')).toBe('en')
 })
 
+it('shows each address once, best match first, five at most', async () => {
+  const labels = ['A 1', 'A 1', 'B 2', 'A 1', 'C 3', 'D 4', 'E 5', 'F 6']
+  upstream.mockResolvedValue(
+    Response.json({
+      features: labels.map((label, i) => ({ geometry: { coordinates: [25, 60 + i] }, properties: { label } })),
+    }),
+  )
+  const { matches } = (await (await ask({ text: 'Katu' })).json()) as { matches: { label: string; lat: number }[] }
+  expect(matches.map((m) => m.label)).toEqual(['A 1', 'B 2', 'C 3', 'D 4', 'E 5'])
+  expect(matches[0]?.lat).toBe(60)
+})
+
 it('does not pass the visitor IP to Digitransit', async () => {
   upstream.mockResolvedValue(Response.json({ features: [] }))
   await ask({ text: 'Hämeenkatu' })

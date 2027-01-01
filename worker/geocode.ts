@@ -11,6 +11,7 @@ interface Feature {
 
 const UPSTREAM = 'https://api.digitransit.fi/geocoding/v1/autocomplete'
 const TIMEOUT_MS = 5_000
+const MAX_MATCHES = 5
 
 const reply = (status: number, body: object) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -43,7 +44,8 @@ export async function geocode(request: Request, env: Env): Promise<Response> {
   url.search = new URLSearchParams({
     text: query.text,
     lang: query.language,
-    size: '5',
+    // Ask for extra, since duplicates are dropped below.
+    size: String(MAX_MATCHES * 2),
     layers: 'address,street,neighbourhood,localadmin',
   }).toString()
 
@@ -59,7 +61,9 @@ export async function geocode(request: Request, env: Env): Promise<Response> {
       const label = properties?.label
       return label && lat !== undefined && lon !== undefined ? [{ label, lat, lon }] : []
     })
-    return reply(200, { matches })
+    // The same address can come from several sources, a few metres apart. Keep the best-ranked.
+    const unique = matches.filter((match, i) => matches.findIndex((m) => m.label === match.label) === i)
+    return reply(200, { matches: unique.slice(0, MAX_MATCHES) })
   } catch {
     return reply(502, { error: 'upstream' })
   }

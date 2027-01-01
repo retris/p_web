@@ -8,7 +8,8 @@
     "node": ">=22.19"
   },
   "scripts": {
-    "dev": "vite",
+    "predev": "node -e \"fs.mkdirSync('dist', { recursive: true })\"",
+    "dev": "concurrently --kill-others --names app,worker \"vite\" \"wrangler dev --port 8787\"",
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc && tsc -p worker",
@@ -37,6 +38,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "happy-dom": "^21.0.4",

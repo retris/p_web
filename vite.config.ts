@@ -30,7 +30,7 @@ export default defineConfig({
       },
     }),
   ],
-  // `npx wrangler dev` runs the address-search Worker on this port.
+  // `npm run dev` also starts the address-search Worker on this port.
   server: { proxy: { '/api': 'http://localhost:8787' } },
   test: {
     include: ['{src,worker,scripts}/**/*.test.{ts,tsx}'],
