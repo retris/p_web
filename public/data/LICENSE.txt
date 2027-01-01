@@ -1,0 +1,3 @@
+pharmacies.json contains information from OpenStreetMap, © OpenStreetMap contributors.
+It is made available under the Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+The MIT licence in this repository covers the code, not this file.

@@ -1,0 +1,78 @@
+export const fi = {
+  title: 'Lähin apteekki',
+  intro: 'Löydä lähimmät apteekit Suomessa ja katso, mitkä ovat auki.',
+  switchLanguage: 'In English',
+  useLocation: 'Käytä sijaintiani',
+  locating: 'Haetaan sijaintia…',
+  privacyShort: 'Lähimmät apteekit lasketaan laitteellasi. Sijaintiasi ei lähetetä meille eikä tallenneta.',
+  privacyTitle: 'Mitä muut palvelut näkevät?',
+  privacyMap:
+    'Kartta ladataan OpenFreeMap-palvelusta, joka näkee IP-osoitteesi ja katsomasi kartta-alueen. Puhelimessa kartta ladataan vasta, kun avaat sen.',
+  privacyAddress:
+    'Kirjoittamasi osoite lähetetään palvelimemme kautta Digitransit-palveluun. IP-osoitettasi ei välitetä sille.',
+  privacyDirections: 'Reittiohjeet avautuvat Google Mapsiin. Välitämme sille vain apteekin sijainnin.',
+
+  addressLabel: 'Hae osoitteella',
+  addressPlaceholder: 'Esim. Hämeenkatu 10, Tampere',
+  addressSearching: 'Haetaan osoitteita…',
+  addressCount: (n: number) => (n === 1 ? '1 ehdotus' : `${n} ehdotusta`),
+  addressEmpty: 'Osoitetta ei löytynyt. Tarkista kirjoitusasu tai lisää paikkakunta.',
+  addressFailed: 'Osoitehaku ei juuri nyt toimi.',
+  addressLimited: 'Liian monta hakua. Odota minuutti ja yritä uudelleen.',
+  addressOffline: 'Osoitehaku tarvitsee verkkoyhteyden.',
+  retry: 'Yritä uudelleen',
+
+  denied:
+    'Sijainnin käyttö on estetty. Voit sallia sen selaimen sivustoasetuksista tai hakea osoitteella.',
+  unavailable: 'Sijaintiasi ei saatu selville. Yritä uudelleen tai hae osoitteella.',
+  timeout: 'Sijainnin haku kesti liian kauan. Yritä uudelleen tai hae osoitteella.',
+  unsupported: 'Selaimesi ei tue sijainnin hakua. Hae osoitteella.',
+
+  resultsTitle: 'Lähimmät apteekit',
+  nearMe: 'Sijaintisi lähellä',
+  nearAddress: (label: string) => `Lähellä: ${label}`,
+  announceNearest: (name: string, distance: string) => `Lähin apteekki: ${name}, ${distance}.`,
+  straightLine: 'Etäisyydet ovat linnuntietä. Kävelymatka voi olla pidempi.',
+  approximate: (distance: string) =>
+    `Sijaintisi on vain arvio (tarkkuus noin ${distance}). Osoitteella saat tarkemman tuloksen.`,
+  outsideFinland: 'Lähistöllä ei ole apteekkeja. Palvelu kattaa vain Suomen.',
+  openNow: 'Vain nyt auki olevat',
+  noneOpen: 'Yhdenkään apteekin ei voida vahvistaa olevan nyt auki.',
+  showAll: 'Näytä kaikki',
+  view: 'Näkymä',
+  list: 'Lista',
+  map: 'Kartta',
+
+  nearest: 'Lähin',
+  nearestOpen: 'Lähin auki oleva',
+  unnamed: 'Apteekki (nimi puuttuu)',
+  open: 'Auki',
+  closed: 'Suljettu',
+  hoursUnknown: 'Aukiolo ei tiedossa',
+  hoursToday: 'Tänään',
+  closedToday: 'Suljettu tänään',
+  usualHours: 'Tavallisesti',
+  holiday: 'Pyhä- tai aattopäivä: aukioloajat voivat poiketa.',
+  directions: 'Reittiohjeet',
+  call: 'Soita',
+  website: 'Sivusto',
+  forPharmacy: (action: string, name: string) => `${action}: ${name}`,
+  showOnMap: 'Näytä kartalla',
+  onMap: 'Kartalla',
+  newTab: '(avautuu uuteen välilehteen)',
+
+  mapLabel: 'Kartta lähimmistä apteekeista. Samat tiedot ovat listassa.',
+  mapLoading: 'Ladataan karttaa…',
+  mapFailed: 'Karttaa ei voitu ladata. Lista toimii silti.',
+  youAreHere: 'Hakupaikka',
+
+  loadingData: 'Ladataan apteekkeja…',
+  dataFailed: 'Apteekkitietoja ei voitu ladata.',
+  offline: 'Ei verkkoyhteyttä. Lista ja aukioloajat toimivat, mutta osoitehaku ja kartta eivät välttämättä.',
+  disclaimer: 'Tiedoissa voi olla virheitä. Tarkista aukiolo apteekista ennen lähtöä.',
+  dataDate: (date: string) => `Apteekkitiedot päivitetty ${date}.`,
+  dataCredit: 'Apteekit: © OpenStreetMapin tekijät (ODbL).',
+  addressCredit: 'Osoitehaku: © Digitransit (CC BY 4.0).',
+}
+
+export type Messages = typeof fi

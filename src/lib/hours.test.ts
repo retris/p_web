@@ -44,6 +44,16 @@ describe('getHours', () => {
     expect(getHours('Mo-Su,PH 09:00-17:00', newYear).status).toBe('open')
   })
 
+  it('trusts 24/7 on holidays and eves', () => {
+    for (const day of ['2027-01-01', '2027-12-24']) {
+      expect(getHours('24/7', new Date(`${day}T01:00:00Z`))).toEqual({
+        status: 'open',
+        today: [{ from: '00:00', to: '24:00' }],
+        holidayUncertain: false,
+      })
+    }
+  })
+
   it('treats Christmas Eve and Midsummer Eve as uncertain', () => {
     expect(getHours('Mo-Su,PH 09:00-17:00', new Date('2027-12-24T10:00:00Z')).status).toBe('unknown')
     expect(getHours('Mo-Su,PH 09:00-17:00', new Date('2027-06-25T10:00:00Z')).status).toBe('unknown')

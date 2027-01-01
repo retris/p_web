@@ -62,6 +62,7 @@ function eveMonth(date: Date): 'Dec' | 'Jun' | null {
 }
 
 function isHolidayUncovered(value: string, date: Date): boolean {
+  if (value.trim() === '24/7') return false
   const eve = eveMonth(date)
   if (eve) return !value.includes(eve)
   return publicHoliday.getState(date) && !/\bPH\b/.test(value)
